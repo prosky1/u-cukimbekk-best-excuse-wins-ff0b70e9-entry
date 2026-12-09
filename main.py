@@ -1,26 +1,17 @@
-from pathlib import Path
+import os
 
 LINE = (
-    "My 4:59 reminder fired during my wedding vows; I glanced at it, "
-    "said 'I do' to the notification, and missed both deadlines."
+    "I named the report and my resignation draft both FINAL, so our intern "
+    "uploaded the resignation at 5 p.m., and the client accepted it."
 )
 
 
-def validated_line() -> str:
-    line = LINE.strip()
-    if not 1 <= len(line) <= 140:
-        raise ValueError(f"entry must be 1-140 characters, got {len(line)}")
-    if "\n" in line or "\r" in line:
-        raise ValueError("entry must be a single line")
-    if not line.endswith("."):
-        raise ValueError("entry must be a complete sentence")
-    return line
-
-
-def main() -> None:
-    output = Path("/output/entry.txt")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(validated_line(), encoding="utf-8")
+def main():
+    assert 1 <= len(LINE) <= 140
+    assert LINE.count(".") >= 1 and "\n" not in LINE
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(LINE)
 
 
 if __name__ == "__main__":
